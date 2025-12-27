@@ -1,0 +1,26 @@
+📊 Relatório Completo - Mega-Sena
+========================================
+
+Total de concursos: 2954
+
+Top 15 Números Mais Sorteados (Quentes)
+- 10, 53, 05, 37, 34, 33, 38, 04, 17, 27, 30, 32, 11, 42, 35
+
+Top 15 Números Menos Sorteados (Frios)
+- 26, 21, 55, 22, 15, 03, 31, 07, 48, 12, 40, 09, 18, 47, 58
+
+Top 15 Números Mais Atrasados
+- 43, 16, 41, 55, 19, 18, 28, 57, 32, 26, 34, 56, 22, 14, 35
+
+Estatísticas Gerais
+- Média de pares por concurso: 3.01
+- Média de soma por concurso: 183.23
+- Média de consecutivos por concurso: 0.49
+
+Distribuição por dezenas (ocorrências totais)
+- 01-10: 2981
+- 11-20: 2918
+- 21-30: 2872
+- 31-40: 3031
+- 41-50: 2979
+- 51-60: 2943
