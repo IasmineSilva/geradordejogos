@@ -128,44 +128,63 @@ class ColetaDados:
         return campos
 
     def atualizar_dados(self) -> Optional[str]:
-        """Baixa/atualiza todos os concursos e salva o CSV."""
+        """Baixa/atualiza apenas os novos concursos desde a última coleta."""
         ultimo = self._obter_ultimo_concurso()
         if not ultimo:
             logging.error("❌ Não foi possível determinar o último concurso.")
             return None
-        logging.info("📊 Último concurso: %s", ultimo)
+        logging.info("📊 Último concurso disponível: %s", ultimo)
+        
         linhas: List[Dict[str, Any]] = []
         caminho_csv = os.path.join(self.pasta_dados, self.nome_arquivo)
         existentes: Optional[pd.DataFrame] = None
+        
         if os.path.exists(caminho_csv):
             try:
                 existentes = pd.read_csv(caminho_csv, encoding="utf-8")
-                logging.info("🔄 CSV existente encontrado. Reaproveitando dados.")
+                logging.info("✅ Arquivo existente encontrado.")
             except Exception:
                 existentes = None
+        
         inicio = 1
         if existentes is not None and "concurso" in existentes.columns:
             max_existente = int(existentes["concurso"].max())
             inicio = max_existente + 1
             linhas.extend(existentes.to_dict(orient="records"))
-            logging.info("📈 Já havia dados até o concurso %s.", max_existente)
+            
+            novos = ultimo - max_existente
+            if novos == 0:
+                logging.info("✅ Banco de dados já está atualizado (concurso %s).", max_existente)
+                return caminho_csv
+            else:
+                logging.info("📈 Vão ser baixados %d novo(s) concurso(s) (de %s a %s).", 
+                           novos, inicio, ultimo)
+        else:
+            logging.info("🔄 Iniciando coleta completa de 1 a %s...", ultimo)
+        
+        novos_baixados = 0
         for num in range(inicio, ultimo + 1):
             url = f"{self.base_url}/{num}"
             data = self._get_json(url)
             campos = self._extrair_campos_concurso(data or {})
             if campos:
                 linhas.append(campos)
+                novos_baixados += 1
                 if num % 50 == 0:
                     logging.info("🔄 Progresso: baixado até o concurso %s", num)
             else:
-                logging.warning("❌ Concurso %s não retornou dados válidos.", num)
-            time.sleep(0.1)  # pequena pausa para evitar rate limit
-        if not linhas:
-            logging.error("❌ Nenhum dado coletado. Abortando.")
+                logging.warning("⚠️ Concurso %s não retornou dados válidos.", num)
+            time.sleep(0.1)  # pausa para evitar rate limit
+        
+        if novos_baixados == 0:
+            logging.error("❌ Nenhum novo dado foi coletado.")
             return None
+        
         df = pd.DataFrame(linhas)
         df = df.sort_values("concurso").reset_index(drop=True)
         df.to_csv(caminho_csv, index=False, encoding="utf-8")
+        
+        logging.info("✅ %d novo(s) concurso(s) baixado(s) com sucesso!", novos_baixados)
         logging.info("✅ Dados salvos em: %s", caminho_csv)
         return caminho_csv
 
