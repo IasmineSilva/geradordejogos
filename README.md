@@ -1,4 +1,4 @@
-# Zendesk
+# Gerador de jogos
 
 # 🎰 Mega-Sena Analyzer & Mega da Virada
 
