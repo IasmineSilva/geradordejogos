@@ -1,13 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Análise estatística dos resultados da Mega-Sena.
-
-Classe `AnaliseMegaSena` responsável por carregar dados e produzir análises:
-- Frequência de cada número (1-60)
-- Atrasos (concursos desde última aparição)
-- Padrões: pares/ímpares, soma total, consecutivos, distribuição por dezenas
-- Top 15 quentes, frios e atrasados
-"""
-
 from __future__ import annotations
 
 import os

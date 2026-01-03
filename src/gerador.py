@@ -1,14 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Geração de combinações inteligentes para Mega da Virada.
-
-Classe `GeradorCombinacoes` usa a análise para criar jogos balanceados:
-- 40% números quentes
-- 30% números frios
-- 30% números atrasados
-
-Validação por regras de pares mínimos e máximos consecutivos.
-"""
-
 from __future__ import annotations
 
 import os

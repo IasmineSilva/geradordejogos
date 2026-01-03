@@ -3,7 +3,6 @@ from src.gerador import GeradorCombinacoes
 import time
 import os
 
-# Gerar Mega-Sena (2 jogos)
 print("🎰 Gerando 2 jogos da Mega-Sena...")
 analise_mega = AnaliseMegaSena()
 analise_mega.carregar_dados()
@@ -25,7 +24,6 @@ print(f"✅ Mega-Sena salva em: combinacoes/mega_{timestamp}.txt")
 for idx, jogo in enumerate(jogos_mega, start=1):
     print(f"  Jogo {idx}: {' - '.join(f'{n:02d}' for n in sorted(jogo))}")
 
-# Gerar Lotofácil (5 jogos)
 print("\n🎰 Gerando 5 jogos da Lotofácil...")
 analise_loto = AnaliseLotofacil()
 analise_loto.carregar_dados()
@@ -35,7 +33,7 @@ jogos_loto = gerador_loto.gerar_jogos(
     numeros_por_jogo=15,
     min_pares=5,
     max_consecutivos=6,
-    cotas=(6, 5, 4)  # 6 quentes, 5 frios, 4 atrasados
+    cotas=(6, 5, 4)
 )
 with open(f"combinacoes/lotofacil_{timestamp}.txt", "w", encoding="utf-8") as f:
     f.write("🎯 LOTOFÁCIL - 5 Jogos:\n\n")
@@ -46,7 +44,6 @@ print(f"✅ Lotofácil salva em: combinacoes/lotofacil_{timestamp}.txt")
 for idx, jogo in enumerate(jogos_loto, start=1):
     print(f"  Jogo {idx}: {' - '.join(f'{n:02d}' for n in sorted(jogo))}")
 
-# Gerar Quina (5 jogos)
 print("\n🎰 Gerando 5 jogos da Quina...")
 analise_quina = AnaliseQuina()
 analise_quina.carregar_dados()

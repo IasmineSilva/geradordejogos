@@ -1,16 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Coleta de dados de loterias via API oficial da Caixa.
-
-Este módulo fornece a classe `ColetaDados` para buscar os resultados
-históricos das loterias e armazená-los em CSV.
-
-Requisitos:
-- Python 3.8+
-- Bibliotecas: requests, pandas
-
-Todas as mensagens e docstrings em português brasileiro.
-"""
-
 from __future__ import annotations
 
 import os
@@ -174,7 +161,7 @@ class ColetaDados:
                     logging.info("🔄 Progresso: baixado até o concurso %s", num)
             else:
                 logging.warning("⚠️ Concurso %s não retornou dados válidos.", num)
-            time.sleep(0.1)  # pausa para evitar rate limit
+            time.sleep(0.1)
         
         if novos_baixados == 0:
             logging.error("❌ Nenhum novo dado foi coletado.")
@@ -188,8 +175,6 @@ class ColetaDados:
         logging.info("✅ Dados salvos em: %s", caminho_csv)
         return caminho_csv
 
-
-# Classes específicas para cada loteria
 
 class ColetaMegaSena(ColetaDados):
     """Coleta dados da Mega-Sena."""
