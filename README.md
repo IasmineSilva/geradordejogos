@@ -47,7 +47,7 @@ python main.py --completo
 - Relatório completo com top 15 e estatísticas
 - Saídas amigáveis no terminal com emojis
 
-## Exemplos (saídas esperadas)
+## Exemplos 
 
 - Após `--gerar 5`:
 ```
