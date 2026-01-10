@@ -1,8 +1,8 @@
 # Gerador de jogos
 
-# 🎰 Mega-Sena Analyzer & Mega da Virada
+# 🎰 MegaSena Analyzer
 
-Sistema completo em Python para coletar dados históricos da Mega-Sena, analisar estatísticas e gerar combinações inteligentes focadas na Mega da Virada.
+Sistema completo em Python para coletar dados históricos da Mega-Sena, analisar estatísticas e gerar combinações inteligentes focadas na Mega
 
 ## Como Instalar
 
@@ -47,7 +47,7 @@ python main.py --completo
 - Relatório completo com top 15 e estatísticas
 - Saídas amigáveis no terminal com emojis
 
-## Exemplos (saídas esperadas)
+## Exemplos 
 
 - Após `--gerar 5`:
 ```
