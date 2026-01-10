@@ -1,6 +1,6 @@
 # Gerador de jogos
 
-# 🎰 Mega-Sena Analyzer
+# 🎰 MegaSena Analyzer
 
 Sistema completo em Python para coletar dados históricos da Mega-Sena, analisar estatísticas e gerar combinações inteligentes focadas na Mega
 
