@@ -2,7 +2,7 @@
 
 # 🎰 MegaSena Analyzer
 
-Sistema completo em Python para coletar dados históricos da Mega-Sena, analisar estatísticas e gerar combinações inteligentes focadas na Mega
+Sistema completo em Python para coletar dados históricos da Mega-Sena, analisar estatísticas e gerar combinações inteligentes focadas na mega
 
 ## Como Instalar
 
