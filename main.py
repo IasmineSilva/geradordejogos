@@ -7,7 +7,7 @@ import argparse
 import logging
 from typing import Optional
 
-from src.coleta_dados import ColetaDados
+from src.coleta_dados import ColetaMegaSena
 from src.analise import AnaliseMegaSena
 from src.gerador import GeradorCombinacoes
 from src.relatorio import GeradorRelatorio
@@ -21,7 +21,7 @@ def configurar_logger() -> None:
 def executar_atualizacao() -> Optional[str]:
     """Executa atualização dos dados via API."""
     print("🔄 Iniciando atualização dos dados históricos...")
-    coleta = ColetaDados()
+    coleta = ColetaMegaSena()
     caminho = coleta.atualizar_dados()
     if caminho:
         print("✅ Atualização concluída! CSV em:", caminho)

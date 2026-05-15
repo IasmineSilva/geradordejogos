@@ -37,6 +37,55 @@ python main.py --gerar 3 --numeros 8 --min-pares 4
 python main.py --completo
 ```
 
+## Comandos do repositório
+
+- Instalar dependências:
+```powershell
+python -m pip install -r requirements.txt
+```
+
+- Atualizar dados gerais:
+```powershell
+python main.py --atualizar
+```
+
+- Atualizar Mega-Sena:
+```powershell
+python rodar_megasena.py
+```
+
+- Atualizar Quina:
+```powershell
+python rodar_quina.py
+```
+
+- Atualizar Lotofácil:
+```powershell
+python rodar_lotofacil.py
+```
+
+- Executar tudo (atualizar + analisar + gerar + relatório):
+```powershell
+python main.py --completo
+```
+
+- Gerar jogos:
+```powershell
+python main.py --gerar 5 --numeros 6
+```
+
+- Rodar dashboard de comparação:
+```powershell
+streamlit run dashboard.py
+```
+
+- Gerar jogos com 8 números e mínimo de 4 pares:
+```powershell
+python main.py --gerar 3 --numeros 8 --min-pares 4
+```
+
+> Os scripts `rodar_megasena.py`, `rodar_quina.py` e `rodar_lotofacil.py` chamam as funções de atualização específicas para cada loteria.
+
 ## Funcionalidades
 
 - Coleta de todos os concursos via API oficial da Caixa
