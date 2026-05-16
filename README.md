@@ -64,6 +64,11 @@ python rodar_quina.py
 python rodar_lotofacil.py
 ```
 
+- Gerar Lotofácil:
+```powershell
+python gerar_lotofacil.py
+```
+
 - Executar tudo (atualizar + analisar + gerar + relatório):
 ```powershell
 python main.py --completo
