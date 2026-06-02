@@ -16,7 +16,6 @@ python -m pip install -r requirements.txt
 ```bash
 python main.py --atualizar
 ```
-
 - Gerar análise estatística (frequências, atrasos, padrões):
 ```bash
 python main.py --analisar
