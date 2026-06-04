@@ -14,13 +14,13 @@ import os
 import time
 from typing import List
 
-from .analise import AnaliseMegaSena
+from .analise import AnaliseLoteria
 
 
 class GeradorRelatorio:
     """Gera um relatório textual consolidado das análises."""
 
-    def __init__(self, analise: AnaliseMegaSena) -> None:
+    def __init__(self, analise: AnaliseLoteria) -> None:
         """Inicializa com um objeto `AnaliseMegaSena`.
 
         Args:
@@ -49,8 +49,9 @@ class GeradorRelatorio:
         timestamp = time.strftime("%Y%m%d_%H%M%S")
         caminho = os.path.join(pasta, f"relatorio_{timestamp}.txt")
 
+        nome_loteria = self.analise.__class__.__name__.replace('Analise', '')
         with open(caminho, "w", encoding="utf-8") as f:
-            f.write("📊 Relatório Completo - Mega-Sena\n")
+            f.write(f"📊 Relatório Completo - {nome_loteria}\n")
             f.write("=" * 40 + "\n\n")
             f.write(f"Total de concursos: {len(df)}\n\n")
 

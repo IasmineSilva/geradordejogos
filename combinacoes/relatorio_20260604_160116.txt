@@ -1,0 +1,22 @@
+📊 Relatório Completo - Lotofacil
+========================================
+
+Total de concursos: 3702
+
+Top 15 Números Mais Sorteados (Quentes)
+- 20, 10, 25, 11, 13, 24, 01, 04, 14, 03, 12, 05, 02, 22, 09
+
+Top 15 Números Menos Sorteados (Frios)
+- 16, 08, 23, 17, 06, 07, 21, 18, 19, 15, 09, 22, 02, 05, 12
+
+Top 15 Números Mais Atrasados
+- 06, 11, 19, 01, 04, 07, 08, 10, 12, 24, 02, 03, 05, 09, 13
+
+Estatísticas Gerais
+- Média de pares por concurso: 7.20
+- Média de soma por concurso: 195.15
+- Média de consecutivos por concurso: 8.37
+
+Distribuição por dezenas (ocorrências totais)
+- 01-10: 22182
+- 11-20: 22216

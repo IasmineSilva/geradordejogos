@@ -7,8 +7,8 @@ import argparse
 import logging
 from typing import Optional
 
-from src.coleta_dados import ColetaMegaSena
-from src.analise import AnaliseMegaSena
+from src.coleta_dados import ColetaLotofacil, ColetaMegaSena, ColetaQuina
+from src.analise import AnaliseLotofacil, AnaliseMegaSena, AnaliseQuina
 from src.gerador import GeradorCombinacoes
 from src.relatorio import GeradorRelatorio
 
@@ -18,29 +18,27 @@ def configurar_logger() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 
-def executar_atualizacao() -> Optional[str]:
-    """Executa atualização dos dados via API."""
-    print("🔄 Iniciando atualização dos dados históricos...")
-    coleta = ColetaMegaSena()
-    caminho = coleta.atualizar_dados()
-    if caminho:
-        print("✅ Atualização concluída! CSV em:", caminho)
-    else:
-        print("❌ Falha na atualização.")
-    return caminho
+def executar_atualizacao(coletores) -> None:
+    """Executa atualização dos dados de uma lista de coletores."""
+    for nome, coletor in coletores:
+        print(f"🔄 Iniciando atualização de {nome}...")
+        caminho = coletor.atualizar_dados()
+        if caminho:
+            print(f"✅ Atualização concluída para {nome}! CSV em: {caminho}")
+        else:
+            print(f"❌ Falha na atualização de {nome}.")
 
 
-def executar_analise() -> Optional[AnaliseMegaSena]:
+def executar_analise(analise) -> Optional[object]:
     """Executa análise estatística e exibe resumo no terminal."""
-    print("📊 Preparando análise estatística...")
-    analise = AnaliseMegaSena()
+    print(f"📊 Preparando análise estatística para {analise.__class__.__name__}...")
     df = analise.carregar_dados()
     if df is None:
         print("❌ Não foi possível carregar dados para análise.")
         return None
 
-    freq = analise.analisar_frequencia()
-    atrasos = analise.calcular_atrasos()
+    analise.analisar_frequencia()
+    analise.calcular_atrasos()
     stats = analise.analisar_padroes()
 
     quentes = analise.get_numeros_quentes()
@@ -61,23 +59,19 @@ def executar_analise() -> Optional[AnaliseMegaSena]:
 
 
 def executar_geracao(
+    analise,
     quantidade: int,
     numeros_por_jogo: int,
     min_pares: int,
     max_consecutivos: int,
-    analise: Optional[AnaliseMegaSena] = None,
     cotas: Optional[str] = None,
-) -> None:
+) -> Optional[str]:
     """Gera combinações inteligentes e exibe/salva resultados."""
-    print("🎲 Gerando combinações...")
-    if analise is None:
-        analise = AnaliseMegaSena()
-        if analise.carregar_dados() is None:
-            print("❌ Não foi possível carregar dados para geração.")
-            return
-        # garantir bases calculadas
-        analise.analisar_frequencia()
-        analise.calcular_atrasos()
+    loteria_nome = analise.__class__.__name__.replace('Analise', '')
+    print(f"🎲 Gerando combinações para {loteria_nome}...")
+    if analise.carregar_dados() is None:
+        print(f"❌ Não foi possível carregar dados para geração de {loteria_nome}.")
+        return None
 
     gerador = GeradorCombinacoes(analise)
     cotas_tuple = None
@@ -87,7 +81,8 @@ def executar_geracao(
             if len(partes) == 3:
                 cotas_tuple = tuple(partes)
         except Exception:
-            print("\u274c Formato de cotas inválido. Use: 3,4,2")
+            print("❌ Formato de cotas inválido. Use: 3,4,2")
+
     jogos = gerador.gerar_jogos(
         quantidade=quantidade,
         numeros_por_jogo=numeros_por_jogo,
@@ -97,38 +92,61 @@ def executar_geracao(
     )
 
     if not jogos:
-        print("❌ Não foi possível gerar jogos com as regras informadas.")
-        return
+        print(f"❌ Não foi possível gerar jogos para {loteria_nome} com as regras informadas.")
+        return None
 
     print("🎯 Suas combinações:")
     for idx, jogo in enumerate(jogos, start=1):
         nums = " - ".join(f"{n:02d}" for n in jogo)
         print(f"  Jogo {idx}: {nums}")
 
-    caminho = GeradorCombinacoes(analise).salvar_combinacoes(jogos)
+    caminho = gerador.salvar_combinacoes(jogos)
     print("✅ Arquivo salvo em:", caminho)
+    return caminho
 
 
-def executar_relatorio(analise: Optional[AnaliseMegaSena] = None) -> None:
+def executar_relatorio(analise) -> None:
     """Gera relatório completo e informa o caminho do arquivo."""
-    if analise is None:
-        analise = AnaliseMegaSena()
-        if analise.carregar_dados() is None:
-            print("❌ Não foi possível carregar dados para relatório.")
-            return
+    if analise.carregar_dados() is None:
+        print(f"❌ Não foi possível carregar dados para relatório de {analise.__class__.__name__}.")
+        return
     rel = GeradorRelatorio(analise)
     caminho = rel.gerar_relatorio_completo()
     print("✅ Relatório salvo em:", caminho)
+
+
+def executar_completo() -> None:
+    """Executa atualização, análise, geração e relatório para todas as loterias."""
+    loterias = [
+        ("Mega-Sena", ColetaMegaSena(), AnaliseMegaSena(), 5, 6, 2, 3, None),
+        ("Lotofácil", ColetaLotofacil(), AnaliseLotofacil(), 5, 15, 5, 6, (6, 5, 4)),
+        ("Quina", ColetaQuina(), AnaliseQuina(), 5, 5, 2, 2, None),
+    ]
+
+    executar_atualizacao([(nome, coleta) for nome, coleta, *_ in loterias])
+
+    for nome, _, analise, quantidade, numeros, min_pares, max_consecutivos, cotas in loterias:
+        print(f"\n📌 Processando {nome}:")
+        executar_analise(analise)
+        executar_geracao(
+            analise=analise,
+            quantidade=quantidade,
+            numeros_por_jogo=numeros,
+            min_pares=min_pares,
+            max_consecutivos=max_consecutivos,
+            cotas=','.join(str(x) for x in cotas) if cotas else None,
+        )
+        executar_relatorio(analise)
 
 
 if __name__ == "__main__":
     configurar_logger()
     parser = argparse.ArgumentParser(
         description=(
-            "Sistema completo de análise da Mega-Sena e geração de combinações inteligentes."
+            "Sistema completo de análise de loterias e geração de combinações inteligentes."
         )
     )
-    parser.add_argument("--atualizar", action="store_true", help="Atualiza dados históricos")
+    parser.add_argument("--atualizar", action="store_true", help="Atualiza dados históricos de Mega-Sena, Lotofácil e Quina")
     parser.add_argument("--analisar", action="store_true", help="Gera análise estatística")
     parser.add_argument("--gerar", type=int, metavar="N", help="Gera N combinações")
     parser.add_argument(
@@ -159,33 +177,29 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    analise_obj: Optional[AnaliseMegaSena] = None
+    analise_obj: Optional[object] = None
 
     if args.atualizar:
-        executar_atualizacao()
+        executar_atualizacao([
+            ("Mega-Sena", ColetaMegaSena()),
+            ("Lotofácil", ColetaLotofacil()),
+            ("Quina", ColetaQuina()),
+        ])
     if args.analisar:
-        analise_obj = executar_analise()
+        analise_obj = executar_analise(AnaliseMegaSena())
     if args.gerar is not None:
+        if analise_obj is None:
+            analise_obj = AnaliseMegaSena()
         executar_geracao(
+            analise=analise_obj,
             quantidade=args.gerar,
             numeros_por_jogo=args.numeros,
             min_pares=args.min_pares,
             max_consecutivos=args.max_consecutivos,
-            analise=analise_obj,
             cotas=args.cotas,
         )
     if args.completo:
-        executar_atualizacao()
-        analise_obj = executar_analise()
-        executar_geracao(
-            quantidade=5,
-            numeros_por_jogo=args.numeros,
-            min_pares=args.min_pares,
-            max_consecutivos=args.max_consecutivos,
-            analise=analise_obj,
-            cotas=args.cotas,
-        )
-        executar_relatorio(analise=analise_obj)
+        executar_completo()
 
     if (
         not args.atualizar

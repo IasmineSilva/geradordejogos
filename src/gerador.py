@@ -5,14 +5,14 @@ import random
 import time
 from typing import List, Set, Tuple
 
-from .analise import AnaliseMegaSena
+from .analise import AnaliseLoteria
 
 
 class GeradorCombinacoes:
-    """Gera combinações de números com base em análises da Mega-Sena."""
+    """Gera combinações de números com base em análises de loteria."""
 
-    def __init__(self, analise: AnaliseMegaSena) -> None:
-        """Inicializa com um objeto `AnaliseMegaSena` já carregado.
+    def __init__(self, analise: AnaliseLoteria) -> None:
+        """Inicializa com um objeto `AnaliseLoteria` já carregado.
 
         Args:
             analise: Instância com dados e análises calculadas.
@@ -92,7 +92,7 @@ class GeradorCombinacoes:
         quentes = self.analise.get_numeros_quentes(top=30)
         frios = self.analise.get_numeros_frios(top=30)
         atrasados = self.analise.get_numeros_atrasados(top=30)
-        todos = list(range(1, 61))
+        todos = list(range(self.analise.faixa_numeros[0], self.analise.faixa_numeros[1] + 1))
 
         q_quentes, q_frios, q_atrasados = self._ajustar_cotas(numeros_por_jogo, cotas)
         jogos: List[List[int]] = []

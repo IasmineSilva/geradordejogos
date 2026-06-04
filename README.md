@@ -12,7 +12,7 @@ python -m pip install -r requirements.txt
 
 ## Como Usar
 
-- Atualizar dados históricos da API:
+- Atualizar dados históricos da API (Mega-Sena, Lotofácil e Quina):
 ```bash
 python main.py --atualizar
 ```
@@ -68,7 +68,7 @@ python rodar_lotofacil.py
 python gerar_lotofacil.py
 ```
 
-- Executar tudo (atualizar + analisar + gerar + relatório):
+- Executar tudo (atualizar, analisar, gerar e relatório para todas as loterias):
 ```powershell
 python main.py --completo
 ```
