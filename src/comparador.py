@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 import pandas as pd
+import glob
 
 
 @dataclass
@@ -32,30 +33,55 @@ class ComparadorLoteria:
         self.base_path = os.path.dirname(os.path.dirname(__file__))
         
     def carregar_ultimo_resultado(self, tipo_loteria: str) -> Tuple[List[int], str]:
-        """Carrega o último resultado de um tipo de loteria do CSV."""
-        caminho_csv = {
-            'mega': os.path.join(self.base_path, 'dados', 'megasena.csv'),
-            'lotofacil': os.path.join(self.base_path, 'dados', 'lotofacil', 'lotofacil.csv'),
-            'quina': os.path.join(self.base_path, 'dados', 'quina', 'quina.csv')
+        """Carrega o último resultado de um tipo de loteria do CSV.
+
+        Procura recursivamente arquivos CSV em `dados/` que contenham o nome
+        da loteria (ex: 'megasena') e escolhe o arquivo mais recentemente
+        modificado. Se não encontrar, tenta caminhos padrão.
+        """
+        # Procurar candidatos em dados/ (recursivo)
+        dados_pasta = os.path.join(self.base_path, 'dados')
+        # Mapear token para nome de arquivo esperado (ex.: 'mega' -> 'megasena')
+        token_map = {
+            'mega': 'megasena',
+            'lotofacil': 'lotofacil',
+            'quina': 'quina'
         }
-        
-        if tipo_loteria not in caminho_csv:
-            raise ValueError(f"Tipo de loteria inválido: {tipo_loteria}")
-            
+        token = token_map.get(tipo_loteria, tipo_loteria)
+        padrao = os.path.join(dados_pasta, '**', f'*{token}*.csv')
+        candidatos = glob.glob(padrao, recursive=True)
+
+        # Se houver candidatos, escolher o mais recente por mtime
+        caminho_escolhido = None
+        if candidatos:
+            candidatos.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+            caminho_escolhido = candidatos[0]
+
+        # Fallback para caminhos conhecidos (compatibilidade)
+        if not caminho_escolhido:
+            caminho_csv = {
+                'mega': os.path.join(self.base_path, 'dados', 'megasena.csv'),
+                'lotofacil': os.path.join(self.base_path, 'dados', 'lotofacil', 'lotofacil.csv'),
+                'quina': os.path.join(self.base_path, 'dados', 'quina', 'quina.csv')
+            }
+            caminho_escolhido = caminho_csv.get(tipo_loteria)
+
+        if not caminho_escolhido or not os.path.exists(caminho_escolhido):
+            print(f"Arquivo CSV não encontrado para {tipo_loteria}: {caminho_escolhido}")
+            return [], "Arquivo não encontrado"
+
         try:
-            df = pd.read_csv(caminho_csv[tipo_loteria], encoding='utf-8')
+            df = pd.read_csv(caminho_escolhido, encoding='utf-8')
+            if df.empty:
+                return [], "CSV vazio"
+
             ultima_linha = df.iloc[-1]
-            
-            # Extrai a data
             data_str = ultima_linha.get('data', 'Desconhecida')
-            
-            # Encontra todas as colunas de números
             numero_cols = [col for col in df.columns if col.startswith('numero_')]
             numeros = sorted([int(ultima_linha[col]) for col in numero_cols])
-            
             return numeros, data_str
         except Exception as e:
-            print(f"Erro ao carregar resultado de {tipo_loteria}: {e}")
+            print(f"Erro ao carregar resultado de {tipo_loteria} de {caminho_escolhido}: {e}")
             return [], "Erro"
     
     def extrair_numeros_do_arquivo(self, caminho_arquivo: str) -> List[List[int]]:

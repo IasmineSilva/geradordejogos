@@ -129,7 +129,7 @@ class GeradorCombinacoes:
 
         return jogos
 
-    def salvar_combinacoes(self, jogos: List[List[int]], pasta: str = "combinacoes") -> str:
+    def salvar_combinacoes(self, jogos: List[List[int]], pasta: str = "combinacoes", prefix: str = None) -> str:
         """Salva os jogos gerados em um arquivo TXT formatado.
 
         Args:
@@ -140,7 +140,22 @@ class GeradorCombinacoes:
         """
         os.makedirs(pasta, exist_ok=True)
         timestamp = time.strftime("%Y%m%d_%H%M%S")
-        caminho = os.path.join(pasta, f"jogos_{timestamp}.txt")
+
+        # Inferir prefixo pelo tamanho do jogo quando não informado
+        if not prefix:
+            prefix = "jogos"
+            try:
+                n = len(jogos[0]) if jogos else None
+                if n == 6:
+                    prefix = "mega"
+                elif n == 5:
+                    prefix = "quina"
+                elif n == 15:
+                    prefix = "lotofacil"
+            except Exception:
+                prefix = "jogos"
+
+        caminho = os.path.join(pasta, f"{prefix}_{timestamp}.txt")
         with open(caminho, "w", encoding="utf-8") as f:
             f.write("🎯 Suas combinações:\n")
             for idx, jogo in enumerate(jogos, start=1):
