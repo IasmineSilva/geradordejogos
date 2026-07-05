@@ -1,0 +1,28 @@
+📊 Relatório Completo - Quina
+========================================
+
+Total de concursos: 7042
+
+Top 15 Números Mais Sorteados (Quentes)
+- 04, 26, 52, 44, 49, 31, 29, 16, 56, 39, 42, 53, 05, 15, 09
+
+Top 15 Números Menos Sorteados (Frios)
+- 47, 03, 48, 65, 58, 67, 20, 25, 01, 30, 68, 50, 22, 17, 35
+
+Top 15 Números Mais Atrasados
+- 65, 46, 07, 72, 18, 76, 08, 22, 69, 45, 37, 04, 53, 06, 11
+
+Estatísticas Gerais
+- Média de pares por concurso: 2.51
+- Média de soma por concurso: 202.02
+- Média de consecutivos por concurso: 0.25
+
+Distribuição por dezenas (ocorrências totais)
+- 01-10: 4422
+- 11-20: 4444
+- 21-30: 4343
+- 31-40: 4462
+- 41-50: 4368
+- 51-60: 4467
+- 61-70: 4312
+- 71-80: 4392
